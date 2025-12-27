@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Альбом с текстом и гирляндой</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background-color: #a52828;
+      font-family: Arial, sans-serif;
+      position: relative;
+    }
+
+    /* мигающие огоньки гирлянды сверху */
+    .garland {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    /* decorative string behind the bulbs */
+    .garland::before {
+      content: '';
+      position: absolute;
+      left: 1%;
+      right: 1%;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 8px;
+      background: linear-gradient(90deg,#3b2a2a,#2f1f1f);
+      border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.35);
+      z-index: 20;
+      opacity: 0.98;
+    }
+
+    .light {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: red;
+      animation: blink 1.4s infinite alternate;
+      box-shadow: 0 0 6px rgba(255,255,255,0.2), 0 2px 6px rgba(0,0,0,0.25);
+      position: relative;
+      z-index: 25;
+    }
+
+    /* More colorful bulbs and staggered delays */
+    .light:nth-child(1)  { background:#e47756; animation-delay: 0s; }
+    .light:nth-child(2)  { background:#ffd400; animation-delay: 0.12s; }
+    .light:nth-child(3)  { background:#3bd84a; animation-delay: 0.24s; }
+    .light:nth-child(4)  { background:#1e90ff; animation-delay: 0.36s; }
+    .light:nth-child(5)  { background:#ff9a00; animation-delay: 0.48s; }
+    .light:nth-child(6)  { background:#d12aff; animation-delay: 0.60s; }
+    .light:nth-child(7)  { background:#00c5a6; animation-delay: 0.72s; }
+    .light:nth-child(8)  { background:#ff5c9e; animation-delay: 0.84s; }
+    .light:nth-child(9)  { background:#8afffb; animation-delay: 0.96s; }
+    .light:nth-child(10) { background:#ffd6a5; animation-delay: 1.08s; }
+    .light:nth-child(11) { background:#a8ff8a; animation-delay: 1.20s; }
+    .light:nth-child(12) { background:#ffc2ff; animation-delay: 1.32s; }
+
+    @keyframes blink {
+      from { opacity: 0.2; }
+      to { opacity: 1; }
+    }
+
+    .container {
+      display: flex;
+      height: 100vh;
+      padding-top: 100px; /* чтобы текст не перекрывался гирляндой */
+      position: relative;
+    }
+
+    .text-panel {
+      width: 40%;
+      padding: 1.4rem 1.6rem;
+      background-color: rgba(127, 224, 142, 0.8);
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.8rem;
+      line-height: 1.6;
+      overflow-y: auto;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      margin: 1rem 0 0 1.4rem;
+      z-index: 1;
+    }
+
+    .album-panel {
+      width: calc(100% - 42%);
+      position: relative;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .album-page {
+      display: none;
+      position: relative;
+      text-align: center;
+    }
+
+    .album-page.active {
+      display: block;
+    }
+
+    .photo-stack {
+      display: inline-block;
+      text-align: left;
+      vertical-align: top;
+      max-width: 98%;
+    }
+
+    .main-photo {
+      width: 100%;
+      max-width: 900px;
+      max-height: 80vh;
+      border: 6px solid #ccc;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+      display: block;
+    }
+
+    .small-photo {
+      display: block;
+      margin-top: 12px;
+      width: 180px;
+      height: auto;
+      border: 3px solid #999;
+      border-radius: 6px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+      background: transparent; /* uses PNG transparency if present */
+    }
+
+    .controls {
+      position: static;
+      margin-top: 1rem;
+      width: auto;
+      display: flex;
+      justify-content: flex-start; /* align under the text */
+      gap: 1rem;
+      pointer-events: auto;
+    }
+
+    .controls button {
+      padding: 10px 20px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.2rem;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: #eedb71;
+      color: black;
+    }
+
+    .controls button:hover {
+      background-color: #eedb71;
+    }
+
+.gifts {
+  text-align: center;
+  font-size: 2rem;
+  margin-top: 1rem;
+}
+
+.snow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.snowflake {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(-10px);
+  }
+  to {
+    transform: translateY(100vh);
+  }
+}
+  </style>
+</head>
+<body>
+  <!-- гирлянда -->
+  <div class="garland">
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+  </div>
+
+  <div class="container">
+    <!-- Background snowflakes -->
+    <div style="position: absolute; top: 10; left: 15%; font-size: 4rem; z-index: 0;">❄️</div>
+    <div style="position: absolute; top: 25%; right: 20%; font-size: 3rem; z-index: 0;">❄️</div>
+    <div style="position: absolute; top: 50%; left: 10%; font-size: 3.5rem; z-index: 0;">❄️</div>
+    <div style="position: absolute; top: 55%; right: 15%; font-size: 4rem; z-index: 0;">❄️</div>
+    <div style="position: absolute; top: 70%; left: 25%; font-size: 3rem; z-index: 0;">❄️</div>
+    <div style="position: absolute; top: 80%; right: 10%; font-size: 3.5rem; z-index: 0;">❄️</div>
+    <div class="text-panel" id="text-panel">
+      <p id="text-content">Описание первой страницы альбома</p>
+      <div class="controls">
+        <button onclick="prevPage()">← Повернутись</button>
+        <button onclick="nextPage()">Вперед →</button>
+      </div>
+      <div class="gifts">🎁 🎁 🎁</div>
+    </div>
+    <div class="album-panel">
+      <div class="album" id="album">
+        <!-- страница 1 -->
+        <div class="album-page">
+          <div class="photo-stack">
+            <img src="https://i.ibb.co/Zp16h1Y6/photo1.jpg" alt="Фото 1" class="main-photo">
+          </div>
+        </div>
+        <!-- страница 2 -->
+        <div class="album-page">
+          <div class="photo-stack">
+            <img src="https://i.ibb.co/fzh1Dxsw/photo2.jpg" alt="Фото 2" class="main-photo">
+          </div>
+        </div>
+        <!-- страница 3 -->
+        <div class="album-page">
+          <div class="photo-stack">
+            <img src="https://i.ibb.co/202Cg77r/photo3.jpg" alt="Фото 3" class="main-photo">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const texts = [
+      "Пусть цей Новий рік ❄️ принесе у твоє життя світло, радість і гармонію. Нехай кожен день буде наповнений теплом близьких, щирими усмішками та маленькими дивами ❤️. Бажаю здоров’я, натхнення і здійснення найзаповітніших мрій! 🌟",
+      "З новим роком! 🎄 Хай він буде сповнений яскравих подій, нових відкриттів і перемог. Нехай удача супроводжує кожен крок, а щастя і любов стануть твоїми постійними супутниками ❄️. Час для нових звершень настав — вперед до мрій! ❤️",
+      "Новий рік ступає тихо, мов сніжинка ❄️ на долоні. Він приносить казку, надію і світло 🌟. Нехай у твоєму серці завжди горить вогник радості ❤️, а життя розквітає, мов зимова зоря, що дарує натхнення і красу кожному дню 🎄."
+    ];
+
+    let currentPage = 0;
+    const pages = document.querySelectorAll('.album-page');
+    const textContent = document.getElementById('text-content');
+
+    function updateView() {
+      pages.forEach((page, index) => {
+        page.classList.toggle('active', index === currentPage);
+      });
+      textContent.textContent = texts[currentPage];
+    }
+
+    function nextPage() {
+      if (currentPage < pages.length - 1) {
+        currentPage++;
+        updateView();
+      }
+    }
+
+    function prevPage() {
+      if (currentPage > 0) {
+        currentPage--;
+        updateView();
+      }
+    }
+
+    updateView();
+
+    function createSnow() {
+      const snowContainer = document.createElement('div');
+      snowContainer.className = 'snow';
+      document.body.appendChild(snowContainer);
+      for (let i = 0; i < 50; i++) {
+        const snowflake = document.createElement('div');
+        snowflake.className = 'snowflake';
+        snowflake.style.left = Math.random() * 100 + '%';
+        snowflake.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        snowflake.style.animationDelay = Math.random() * 10 + 's';
+        snowflake.style.width = snowflake.style.height = (Math.random() * 5 + 2) + 'px';
+        snowContainer.appendChild(snowflake);
+      }
+    }
+
+    createSnow();
+  </script>
+  <div style="position: fixed; bottom: 10px; left: 10%; font-size: 3rem; z-index: 5;">🎄</div>
+  <div style="position: fixed; bottom: 10px; left: 30%; font-size: 3.5rem; z-index: 5;">🎄</div>
+  <div style="position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); font-size: 4rem; z-index: 5;">🎄🎄🎄</div>
+  <div style="position: fixed; bottom: 10px; left: 70%; font-size: 3rem; z-index: 5;">🎄</div>
+  <div style="position: fixed; bottom: 10px; left: 90%; font-size: 4rem; z-index: 5;">🎄</div>
+</body>
+</html>
